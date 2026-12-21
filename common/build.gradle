@@ -1,0 +1,11 @@
+plugins {
+    id "immediatelyfast.base-conventions"
+}
+
+loom {
+    accessWidenerPath = file("src/main/resources/immediatelyfast.classtweaker")
+}
+
+dependencies {
+    implementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}" // Needed to pull in mixin and mixin-extras
+}

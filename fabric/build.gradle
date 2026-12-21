@@ -1,0 +1,16 @@
+plugins {
+    id "immediatelyfast.platform-conventions"
+}
+
+dependencies {
+    implementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+}
+
+processResources {
+    inputs.property("version", project.version)
+
+    def projectVersion = project.version
+    filesMatching("fabric.mod.json") {
+        expand("version": projectVersion)
+    }
+}

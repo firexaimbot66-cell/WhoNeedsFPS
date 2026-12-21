@@ -1,0 +1,30 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "LGPL-3.0-or-later"
+issueTrackerURL = "https://github.com/firexaimbot66-cell/WhoNeedsFPS/issues"
+
+[[mods]]
+modId = "immediatelyfast"
+version = "${version}"
+displayName = "WhoNeedsFPS"
+description = "Speed up and optimize immediate mode rendering in Minecraft. WhoNeedsFPS is a tuned fork of ImmediatelyFast by RK_01/RaphiMC (LGPL-3.0-or-later), with aggressive performance defaults."
+authors = "RK_01 (ImmediatelyFast), FIRE (WhoNeedsFPS fork)"
+iconFile = "assets/immediatelyfast/icon.png" # >= NeoForge 26.2.0.50
+logoFile = "assets/immediatelyfast/icon.png" # < NeoForge 26.2.0.50
+displayURL = "https://github.com/firexaimbot66-cell/WhoNeedsFPS"
+
+[[mixins]]
+config = "immediatelyfast-common.mixins.json"
+
+[[mixins]]
+config = "immediatelyfast-neoforge.mixins.json"
+
+[[dependencies.immediatelyfast]]
+modId = "minecraft"
+versionRange = "[26.2.0]"
+side = "CLIENT"
+
+[[dependencies.immediatelyfast]]
+modId = "neoforge"
+versionRange = "[26.2.0.0,26.3.0.0)"
+side = "CLIENT"

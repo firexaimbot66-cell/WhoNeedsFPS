@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "immediatelyfast",
+  "version": "${version}",
+  "name": "WhoNeedsFPS",
+  "description": "Speed up and optimize immediate mode rendering in Minecraft. WhoNeedsFPS is a tuned fork of ImmediatelyFast by RK_01/RaphiMC (LGPL-3.0-or-later), with aggressive performance defaults.",
+  "authors": [
+    {
+      "name": "RK_01",
+      "contact": {
+        "homepage": "https://github.com/RaphiMC"
+      }
+    },
+    {
+      "name": "FIRE",
+      "contact": {
+        "homepage": "https://github.com/firexaimbot66-cell/WhoNeedsFPS"
+      }
+    }
+  ],
+  "contact": {
+    "homepage": "https://github.com/firexaimbot66-cell/WhoNeedsFPS",
+    "sources": "https://github.com/firexaimbot66-cell/WhoNeedsFPS",
+    "issues": "https://github.com/firexaimbot66-cell/WhoNeedsFPS/issues"
+  },
+  "license": "LGPL-3.0-or-later",
+  "icon": "assets/immediatelyfast/icon.png",
+  "environment": "client",
+  "mixins": [
+    "immediatelyfast-common.mixins.json",
+    "immediatelyfast-fabric.mixins.json"
+  ],
+  "accessWidener": "immediatelyfast.classtweaker",
+  "depends": {
+    "java": ">=25",
+    "minecraft": "26.2.x",
+    "fabricloader": ">=0.19.0"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.github_releases": "https://github.com/firexaimbot66-cell/WhoNeedsFPS/releases"
+      }
+    }
+  }
+}

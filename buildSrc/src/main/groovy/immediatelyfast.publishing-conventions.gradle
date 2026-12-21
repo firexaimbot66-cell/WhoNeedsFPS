@@ -1,0 +1,16 @@
+plugins {
+    id "me.modmuss50.mod-publish-plugin"
+}
+
+// WhoNeedsFPS: upstream CurseForge (686911) / Modrinth (5ZwdcRci) / GitHub publishing
+// targets belonged to RaphiMC and were removed so this fork can never publish over
+// the original ImmediatelyFast project. dryRun stays on; CI uploads jar artifacts only.
+publishMods {
+    file = jar.archiveFile
+    version = project.version + '-' + loom.platform.get().id()
+    modLoaders.add(loom.platform.get().id())
+    if (project.name == "fabric") {
+        modLoaders.add("quilt")
+    }
+    dryRun = true
+}
