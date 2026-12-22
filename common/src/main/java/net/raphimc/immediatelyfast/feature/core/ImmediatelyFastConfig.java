@@ -33,6 +33,12 @@ public class ImmediatelyFastConfig {
     public boolean batch_animated_item_updates = true;
     public boolean fast_gui_layer_lookup = true;
 
+    // WhoNeedsFPS extra tuning values (v2)
+    private String WHONEEDSFPS_INFO = "----- WhoNeedsFPS tuning values below -----";
+    public int whoneedsfps_sign_cache_seconds = 30; // was hardcoded 5s upstream; longer = fewer sign re-renders
+    public int whoneedsfps_animated_item_headroom_percent = 100; // was hardcoded +50% upstream; bigger atlas, fewer reallocations
+    public int whoneedsfps_gui_quadtree_leaf_capacity = 12; // upstream hardcoded 12; lower = deeper tree
+
     // Experimental config values
     private String EXPERIMENTAL_INFO = "----- Experimental config values below (Rendering glitches may occur) -----";
     public boolean experimental_disable_resource_pack_conflict_handling = false;
@@ -70,6 +76,9 @@ public class ImmediatelyFastConfig {
             case "font_atlas_size" -> this.font_atlas_size;
             case "map_atlas_size" -> this.map_atlas_size;
             case "experimental_sign_atlas_size" -> this.experimental_sign_atlas_size;
+            case "whoneedsfps_sign_cache_seconds" -> this.whoneedsfps_sign_cache_seconds;
+            case "whoneedsfps_animated_item_headroom_percent" -> this.whoneedsfps_animated_item_headroom_percent;
+            case "whoneedsfps_gui_quadtree_leaf_capacity" -> this.whoneedsfps_gui_quadtree_leaf_capacity;
             default -> defaultValue;
         };
     }

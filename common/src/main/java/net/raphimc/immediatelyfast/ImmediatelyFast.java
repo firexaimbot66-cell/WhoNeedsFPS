@@ -134,6 +134,10 @@ public class ImmediatelyFast {
         ImmediatelyFast.config.font_atlas_size = Math.max(256, Math.min(4096, ImmediatelyFast.config.font_atlas_size));
         ImmediatelyFast.config.map_atlas_size = Math.max(512, Math.min(4096, ImmediatelyFast.config.map_atlas_size));
         ImmediatelyFast.config.experimental_sign_atlas_size = Math.max(1024, Math.min(4096, ImmediatelyFast.config.experimental_sign_atlas_size));
+        // WhoNeedsFPS v2: clamp extra tuning values to safe ranges.
+        ImmediatelyFast.config.whoneedsfps_sign_cache_seconds = Math.max(5, Math.min(300, ImmediatelyFast.config.whoneedsfps_sign_cache_seconds));
+        ImmediatelyFast.config.whoneedsfps_animated_item_headroom_percent = Math.max(0, Math.min(400, ImmediatelyFast.config.whoneedsfps_animated_item_headroom_percent));
+        ImmediatelyFast.config.whoneedsfps_gui_quadtree_leaf_capacity = Math.max(4, Math.min(64, ImmediatelyFast.config.whoneedsfps_gui_quadtree_leaf_capacity));
 
         try {
             Files.writeString(configFile, new GsonBuilder().setPrettyPrinting().create().toJson(ImmediatelyFast.config));

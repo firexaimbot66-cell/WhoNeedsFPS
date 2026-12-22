@@ -18,6 +18,7 @@
 package net.raphimc.immediatelyfast.feature.fast_gui_layer_lookup;
 
 import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.raphimc.immediatelyfast.ImmediatelyFast;
 
 import java.util.Arrays;
 
@@ -69,7 +70,10 @@ public class ScreenRectangleQuadTree {
 
     private static final class Node {
 
-        private static final int LEAF_CAPACITY = 12;
+        // WhoNeedsFPS: configurable leaf capacity (upstream hardcoded 12), null-guarded for early class loading.
+        private static int leafCapacity() {
+            return ImmediatelyFast.config != null ? ImmediatelyFast.config.whoneedsfps_gui_quadtree_leaf_capacity : 12;
+        }
         private static final int MAX_DEPTH = 12;
 
         private long x;
@@ -102,7 +106,7 @@ public class ScreenRectangleQuadTree {
         }
 
         private boolean shouldSplit(final int depth) {
-            return this.children == null && this.entryCount >= LEAF_CAPACITY && depth < MAX_DEPTH && this.size > 1;
+            return this.children == null && this.entryCount >= leafCapacity() && depth < MAX_DEPTH && this.size > 1;
         }
 
         private void split(final int depth) {
@@ -120,7 +124,7 @@ public class ScreenRectangleQuadTree {
 
         private void addEntry(final ScreenRectangle bounds) {
             if (this.entries == null) {
-                this.entries = new ScreenRectangle[LEAF_CAPACITY];
+                this.entries = new ScreenRectangle[leafCapacity()];
             } else if (this.entryCount == this.entries.length) {
                 this.entries = Arrays.copyOf(this.entries, this.entryCount * 2);
             }

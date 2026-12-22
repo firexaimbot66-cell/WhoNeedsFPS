@@ -1,3 +1,10 @@
+## WhoNeedsFPS 1.16.7-whoneedsfps2+26.2
+
+* New tuning settings: `whoneedsfps_sign_cache_seconds` (default 30, was hardcoded 5),
+  `whoneedsfps_animated_item_headroom_percent` (default 100, was hardcoded +50),
+  `whoneedsfps_gui_quadtree_leaf_capacity` (default 12, was hardcoded 12). All clamped to safe ranges.
+* Cannot run alongside ImmediatelyFast: same mod id `immediatelyfast` by design — WhoNeedsFPS replaces it.
+
 ## WhoNeedsFPS 1.16.7-whoneedsfps1+26.2 (fork of ImmediatelyFast 1.16.7, Minecraft 26.2)
 
 * Rebranded display name to WhoNeedsFPS; mod id `immediatelyfast`, packages and config keys unchanged for Vision Client bundle compatibility.

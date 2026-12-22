@@ -25,6 +25,7 @@ import net.minecraft.client.gui.render.GuiRenderer;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.client.renderer.item.TrackingItemStackRenderState;
 import net.minecraft.util.Mth;
+import net.raphimc.immediatelyfast.ImmediatelyFast;
 
 /**
  * Implementation of GuiItemAtlas which clears the full texture after each frame, so that future uses don't need to clear each slot individually
@@ -36,7 +37,7 @@ public class AnimatedItemAtlas extends GuiItemAtlas {
     private int lastUsedSlotCount;
 
     public static int computeTextureSizeFor(final int slotTextureSize, final int requiredSlotCount) {
-        final int preferredSlotCount = requiredSlotCount + requiredSlotCount / 2;
+        final int preferredSlotCount = requiredSlotCount + requiredSlotCount * ImmediatelyFast.config.whoneedsfps_animated_item_headroom_percent / 100; // WhoNeedsFPS: was +50%
         final int atlasSize = Mth.smallestSquareSide(preferredSlotCount);
         return Math.clamp(Mth.smallestEncompassingPowerOfTwo(atlasSize * slotTextureSize), MINIMUM_TEXTURE_SIZE, RenderSystem.getDevice().getDeviceInfo().limits().maxTextureSizeForFormat(GpuFormat.RGBA8_UNORM));
     }

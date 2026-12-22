@@ -46,6 +46,9 @@ that is implemented as config-gated mixins (`ImmediatelyFastMixinPlugin`):
 | `experimental_sign_text_buffering` | `false` | **`true`** |
 | `font_atlas_size` | `1024` | **`2048`** |
 | `map_atlas_size` | `2048` | **`4096`** |
+| `whoneedsfps_sign_cache_seconds` | hardcoded `5` | **`30`** |
+| `whoneedsfps_animated_item_headroom_percent` | hardcoded `50` | **`100`** |
+| `whoneedsfps_gui_quadtree_leaf_capacity` | hardcoded `12` | **`12`** (now tunable) |
 | all other regular optimizations | `true` | `true` (unchanged) |
 | `experimental_disable_resource_pack_conflict_handling` | `false` | `false` (kept — forcing it breaks shader packs) |
 | debug-only toggles | `false` | `false` (kept — they disable safety checks) |

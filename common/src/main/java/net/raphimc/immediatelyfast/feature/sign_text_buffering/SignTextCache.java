@@ -31,6 +31,7 @@ import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.level.block.entity.SignText;
 
 import java.time.Duration;
+import net.raphimc.immediatelyfast.ImmediatelyFast;
 
 public class SignTextCache implements ResourceManagerReloadListener {
 
@@ -38,7 +39,7 @@ public class SignTextCache implements ResourceManagerReloadListener {
     public final RenderType renderType;
     public final GpuBufferSlice signProjectionMatrix;
     public final Cache<SignText, SignAtlasRenderTarget.Slot> slotCache = CacheBuilder.newBuilder()
-        .expireAfterAccess(Duration.ofSeconds(5L))
+        .expireAfterAccess(Duration.ofSeconds(ImmediatelyFast.config.whoneedsfps_sign_cache_seconds)) // WhoNeedsFPS: was hardcoded 5s
         .removalListener(notification -> {
             if (notification.getCause().equals(RemovalCause.EXPLICIT)) {
                 return;
