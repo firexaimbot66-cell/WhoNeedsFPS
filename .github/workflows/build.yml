@@ -1,0 +1,58 @@
+name: "Build WhoNeedsFPS"
+on: ["push", "pull_request", "workflow_dispatch"]
+
+permissions:
+  contents: "read"
+
+jobs:
+  build:
+    runs-on: "ubuntu-26.04"
+    if: "${{ github.event_name != 'pull_request' || github.repository != github.event.pull_request.head.repo.full_name }}"
+    steps:
+      - name: "Checkout repository"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+        with:
+          persist-credentials: false
+      # Binaries (mod icons, gradle-wrapper.jar) are pushed through the Muse
+      # GitHub connector as base64 text in binary-assets/; decode them back
+      # to their real paths before building. Harmless if real files exist.
+      - name: "Restore binary assets from base64 bundle"
+        shell: "bash"
+        run: |
+          set -euo pipefail
+          restore() {
+            local b64="$1" out="$2"
+            if [ -f "$b64" ]; then
+              mkdir -p "$(dirname "$out")"
+              base64 -d "$b64" > "$out"
+              echo "restored $out"
+            fi
+          }
+          restore "binary-assets/common_src_main_resources_assets_immediatelyfast_icon.png.b64" "common/src/main/resources/assets/immediatelyfast/icon.png"
+          restore "binary-assets/common_src_main_resources_assets_immediatelyfast_icon-full.png.b64" "common/src/main/resources/assets/immediatelyfast/icon-full.png"
+          restore "binary-assets/gradle_wrapper_gradle-wrapper.jar.b64" "gradle/wrapper/gradle-wrapper.jar"
+          chmod +x gradlew
+      - name: "Set up Gradle"
+        uses: "gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c" # v6.4.1
+        with:
+          cache-disabled: true
+      - name: "Set up Java"
+        uses: "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880" # v6.3.0
+        with:
+          distribution: "temurin"
+          java-version: 25
+          check-latest: true
+      - name: "Build with Gradle"
+        run: "./gradlew build --stacktrace"
+      - name: "Upload Fabric artifacts to GitHub"
+        uses: "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9" # v7.0.2
+        with:
+          name: "WhoNeedsFPS Fabric"
+          path: "fabric/build/libs/"
+          if-no-files-found: "error"
+      - name: "Upload NeoForge artifacts to GitHub"
+        uses: "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9" # v7.0.2
+        with:
+          name: "WhoNeedsFPS NeoForge"
+          path: "neoforge/build/libs/"
+          if-no-files-found: "error"
